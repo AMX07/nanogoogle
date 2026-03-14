@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ query }} — nanogoogle</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="results-page">
+    <div class="results-header">
+        <a href="/" class="results-logo">nano<span class="logo-accent">google</span></a>
+        <form action="/search" method="get" class="results-search-form">
+            <input type="text" name="q" class="results-search-input" value="{{ query }}" autocomplete="off">
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+    </div>
+
+    <div class="results-body">
+        {% if results %}
+        <p class="results-count">{{ results|length }} results</p>
+
+        {% for r in results %}
+        <div class="result">
+            <a href="{{ r.url }}" class="result-title">{{ r.title }}</a>
+            <div class="result-url">{{ r.url }}</div>
+            <div class="result-snippet">{{ r.snippet|safe }}</div>
+            <div class="result-scores">
+                BM25: {{ "%.3f"|format(r.bm25) }} · PageRank: {{ "%.6f"|format(r.pagerank) }} · Combined: {{ "%.3f"|format(r.score) }}
+            </div>
+        </div>
+        {% endfor %}
+
+        {% else %}
+        <p class="no-results">No results found for <strong>{{ query }}</strong></p>
+        {% endif %}
+    </div>
+</body>
+</html>

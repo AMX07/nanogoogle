@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nanogoogle</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="home">
+    <div class="home-container">
+        <h1 class="logo">nano<span class="logo-accent">google</span></h1>
+        <p class="tagline">a search engine built from scratch</p>
+        <form action="/search" method="get" class="search-form">
+            <input type="text" name="q" class="search-input" placeholder="Search the crawled web..." autofocus autocomplete="off">
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+        <p class="stats">
+            Built with BM25 + PageRank in ~1000 lines of Python
+        </p>
+    </div>
+</body>
+</html>
